@@ -9,7 +9,7 @@ type Note struct{
 	UpdatedAt string
 }
 
-func New(info string) Note{
+func NewNote(info string) Note{
 	return Note{
 		Info: info,
 		UpdatedAt: time.Now().Format("15:04 02/01/2006"),
@@ -20,4 +20,3 @@ func (n *Note) Update(info string){
 	n.Info = info
 	n.UpdatedAt = time.Now().Format("15:04 02/01/2006")
 }
-
