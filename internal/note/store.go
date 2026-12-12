@@ -9,14 +9,14 @@ type Notebook struct{
 	Notes []Note
 }
 
-func NewNotebook() Notebook{
+func NewNotebook(cfg config.Config) Notebook{
 	return Notebook{
-		make([]Note, 0, config.MaxLength),
+		make([]Note, 0, cfg.MaxNotes),
 	}
 }
 
-func (nb *Notebook) Add(note Note){
-	if len(nb.Notes) < config.MaxLength{
+func (nb *Notebook) Add(note Note, cfg config.Config){
+	if len(nb.Notes) < cfg.MaxNotes{
 		nb.Notes = slices.Insert(nb.Notes, len(nb.Notes), note)
 	}
 }
@@ -33,6 +33,6 @@ func (nb *Notebook) Update(id int, info string){
 	}
 }
 
-func (nb *Notebook) Clear(){
-	nb.Notes = make([]Note, 0, config.MaxLength)
+func (nb *Notebook) Clear(cfg config.Config){
+	nb.Notes = make([]Note, 0, cfg.MaxNotes)
 }
