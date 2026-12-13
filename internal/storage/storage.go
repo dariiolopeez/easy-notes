@@ -55,13 +55,16 @@ func SaveSnapshot(nb note.Notebook) error {
 	return gob.NewEncoder(f).Encode(nb)
 }
 
-func LoadSnapshot() (nb note.Notebook, err error){
+func LoadSnapshot(maxNotes int) (nb note.Notebook, err error){
 	path, err := storageFilePath()
 	if err != nil{
 		return note.Notebook{}, err
 	}
 	f, err := os.Open(path)
 	if err != nil{
+		if errors.Is(err, os.ErrNotExist){
+			return note.NewNotebook(maxNotes), nil
+		}
 		return note.Notebook{}, err
 	}
 	defer f.Close()
@@ -76,4 +79,18 @@ func storageFilePath() (path string, err error){
     	return "", err
 	}
 	return filepath.Join(dir, "easy-notes", "snapshots.gob"), nil
+}
+
+func HasSnapshot() (snap bool, err error){
+	path, err := storageFilePath()
+	if err != nil{
+		return false, err
+	}
+	if _, err := os.Stat(path); err != nil{
+		if errors.Is(err, os.ErrNotExist){
+			return false, nil
+		}
+		return false, err
+	}
+	return true, nil
 }
