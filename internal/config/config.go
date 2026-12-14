@@ -2,32 +2,44 @@ package config
 
 import (
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
-	"errors"
 )
 
-type Config struct{
-	MaxNotes int
+var (
+	ErrInvalidMaxNotes = errors.New("invalid max notes")
+)
+
+type Config struct {
+	MaxNotes      int
 	ConfirmDelete bool
 }
 
-func Default() Config{
+func Default() Config {
 	return Config{
-		MaxNotes: 5,
+		MaxNotes:      5,
 		ConfirmDelete: true,
 	}
 }
 
-func Load() (config Config, err error){
+func (cfg *Config) SetMaxNotes(maxNotes int) error {
+	if maxNotes >= 3 && maxNotes <= 10 {
+		cfg.MaxNotes = maxNotes
+		return nil
+	}
+	return ErrInvalidMaxNotes
+}
+
+func Load() (config Config, err error) {
 	path, err := configFilePath()
-	if err != nil{
+	if err != nil {
 		return Config{0, false}, err
 	}
 
 	data, err := os.ReadFile(path)
-	if err != nil{
-		if errors.Is(err, os.ErrNotExist){
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
 			cfg := Default()
 			return cfg, cfg.Save()
 		}
@@ -37,27 +49,27 @@ func Load() (config Config, err error){
 	return config, err
 }
 
-func (config Config) Save() error{
+func (config Config) Save() error {
 	path, err := configFilePath()
-	if err != nil{
+	if err != nil {
 		return err
 	}
 
 	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
 		return err
 	}
-	
+
 	data, err := json.Marshal(config)
-	if err != nil{
+	if err != nil {
 		return err
 	}
 	return os.WriteFile(path, data, 0644)
-} 
+}
 
-func configFilePath() (path string, err error){
+func configFilePath() (path string, err error) {
 	dir, err := os.UserConfigDir()
 	if err != nil {
-    	return "", err
+		return "", err
 	}
 	return filepath.Join(dir, "easy-notes", "config.json"), nil
 }
