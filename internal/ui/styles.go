@@ -11,7 +11,7 @@ const (
 	// Green
 	greenLight = "#7EF2C4"
 	greenBase  = "#34D99C"
-	greenDeep  = "#169C6B"
+	greenDeep  = "#152924"
 
 	// Purple
 	purpleLight = "#E09EFF"
@@ -31,6 +31,7 @@ const (
 )
 
 var (
+
 	activeMenuStyle = lipgloss.NewStyle().
 			Bold(true).
 			Foreground(lipgloss.Color(textMain)).
@@ -39,7 +40,22 @@ var (
 			Width(menuWidth - 2)
 
 	inactiveMenuStyle = lipgloss.NewStyle().
-				Foreground(lipgloss.Color(textMain)).
-				Padding(0, 1).
-				Width(menuWidth - 2)
+			Foreground(lipgloss.Color(textMain)).
+			Padding(0, 1).
+			Width(menuWidth - 2)
+
+	errStyle = lipgloss.NewStyle().
+			Bold(true).
+			Foreground(lipgloss.Color(colorErr))
+
+	activeButtonStyle = lipgloss.NewStyle().
+		Bold(true).
+		Background(lipgloss.Color(greenBase)).
+		Foreground(lipgloss.Color(textMain)).
+		Padding(0, 2)
+	
+	inactiveButtonStyle = lipgloss.NewStyle().
+		Background(lipgloss.Color(greenDeep)).
+		Foreground(lipgloss.Color(textMain)).
+		Padding(0, 2)
 )
