@@ -31,7 +31,7 @@ type Model struct {
 	nb         note.Notebook
 	cfg        config.Config
 	st         modelState
-	menuCursor screenState
+	MenuCursor screenState
 	textInput  textinput.Model
 	onSubmit   func(m *Model, val string) error
 	statusErr  error
@@ -48,7 +48,7 @@ func InitialModel(cfg config.Config) (m Model, err error) {
 			nb:         note.NewNotebook(cfg.MaxNotes),
 			cfg:        cfg,
 			st:         stateStartupPrompt,
-			menuCursor: menuNotes,
+			MenuCursor: menuNotes,
 			textInput:  ti,
 			onSubmit:   nil,
 		}, nil
@@ -58,7 +58,7 @@ func InitialModel(cfg config.Config) (m Model, err error) {
 		nb:         note.NewNotebook(cfg.MaxNotes),
 		cfg:        cfg,
 		st:         stateNormal,
-		menuCursor: menuNotes,
+		MenuCursor: menuNotes,
 		textInput:  ti,
 		onSubmit:   nil,
 	}, nil
@@ -138,18 +138,18 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 			return m, cmd
 		}
 	}
-	if m.menuCursor == menuExit && msg.String() == "enter" {
+	if m.MenuCursor == menuExit && msg.String() == "enter" {
 		m.st = stateExitPrompt
 	} else {
 		switch msg.String() {
 		case "a":
-			if m.menuCursor == menuNotes {
+			if m.MenuCursor == menuNotes {
 				cmd = m.openInput("new note: ", "study for 30 minutes", func(m *Model, val string) error {
 					return m.nb.Add(strings.TrimSpace(val))
 				})
 			}
 		case "e":
-			if m.menuCursor == menuNotes {
+			if m.MenuCursor == menuNotes {
 				cmd = m.openInput("edit note: ", "1", func(m *Model, val string) error {
 					index, err := strconv.Atoi(strings.TrimSpace(val))
 					if err != nil {
@@ -164,7 +164,7 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 					return nil
 				})
 			}
-			if m.menuCursor == menuConfig {
+			if m.MenuCursor == menuConfig {
 				cmd = m.openInput("max notes: ", "5", func(m *Model, val string) error {
 					maxNotes, err := strconv.Atoi(strings.TrimSpace(val))
 					if err != nil {
@@ -183,7 +183,7 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 			}
 
 		case "d":
-			if m.menuCursor == menuNotes {
+			if m.MenuCursor == menuNotes {
 				cmd = m.openInput("remove note: ", "1", func(m *Model, val string) error {
 					index, err := strconv.Atoi(strings.TrimSpace(val))
 					if err != nil {
@@ -206,7 +206,7 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 					return nil
 				})
 			}
-			if m.menuCursor == menuConfig {
+			if m.MenuCursor == menuConfig {
 				cmd = m.openInput("do you want to revert your delete confirmation? ", "y/n", func(m *Model, val string) error {
 					c := strings.TrimSpace(val)
 					if c == "y" || c == "Y" {
@@ -217,7 +217,7 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 				})
 			}
 		case "c":
-			if m.menuCursor == menuNotes {
+			if m.MenuCursor == menuNotes {
 				if m.cfg.ConfirmDelete {
 					cmd = m.openInput("do you want to clean the notebook?: ", "y/n", func(m *Model, val string) error {
 						c := strings.TrimSpace(val)
@@ -230,7 +230,7 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 					m.nb.Clear(m.cfg.MaxNotes)
 				}
 			}
-			if m.menuCursor == menuConfig {
+			if m.MenuCursor == menuConfig {
 				cmd = m.openInput("do you want to restore config? ", "y/n", func(m *Model, val string) error {
 					c := strings.TrimSpace(val)
 					if c == "y" || c == "Y" {
@@ -245,13 +245,13 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 				})
 			}
 		case "down":
-			if (m.menuCursor + 1) < menuCount {
-				m.menuCursor++
+			if (m.MenuCursor + 1) < menuCount {
+				m.MenuCursor++
 				m.statusErr = nil
 			}
 		case "up":
-			if m.menuCursor > 0 {
-				m.menuCursor--
+			if m.MenuCursor > 0 {
+				m.MenuCursor--
 				m.statusErr = nil
 			}
 		}
@@ -283,6 +283,3 @@ func (m *Model) openInput(prompt string, placeholder string, fn func(m *Model, v
 	return m.textInput.Focus()
 }
 
-func (m Model) View() tea.View {
-	return tea.NewView("")
-}

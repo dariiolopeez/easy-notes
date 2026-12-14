@@ -1,0 +1,45 @@
+package ui
+
+import "charm.land/lipgloss/v2"
+
+const (
+	menuWidth  = 22
+	panelWidth = 58
+)
+
+const (
+	// Green
+	greenLight = "#7EF2C4"
+	greenBase  = "#34D99C"
+	greenDeep  = "#169C6B"
+
+	// Purple
+	purpleLight = "#E09EFF"
+	purpleBase  = "#C95CFF"
+	purpleDeep  = "#8A2BE2"
+
+	// Pik
+	pinkLight = "#FF94C8"
+	pinkBase  = "#FF4DA6"
+	pinkDeep  = "#B81D6B"
+
+	// Others
+	darkInk   = "#12121A"
+	textMain  = "#F1F5F9"
+	textMuted = "#7E8299"
+	colorErr  = "#FF4D6D"
+)
+
+var (
+	activeMenuStyle = lipgloss.NewStyle().
+			Bold(true).
+			Foreground(lipgloss.Color(textMain)).
+			Background(lipgloss.Color(purpleDeep)).
+			Padding(0, 1).
+			Width(menuWidth - 2)
+
+	inactiveMenuStyle = lipgloss.NewStyle().
+				Foreground(lipgloss.Color(textMain)).
+				Padding(0, 1).
+				Width(menuWidth - 2)
+)
