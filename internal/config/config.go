@@ -24,7 +24,7 @@ func Default() Config {
 }
 
 func (cfg *Config) SetMaxNotes(maxNotes int) error {
-	if maxNotes >= 3 && maxNotes <= 10 {
+	if maxNotes >= 3 && maxNotes <= 8{
 		cfg.MaxNotes = maxNotes
 		return nil
 	}

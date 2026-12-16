@@ -25,13 +25,13 @@ type Notebook struct {
 func newNote(info string) Note {
 	return Note{
 		Info:      info,
-		UpdatedAt: time.Now().Format("15:04 02/01/2006"),
+		UpdatedAt: time.Now().Format("02 Jan 15:04"),
 	}
 }
 
 func (n *Note) update(info string) {
 	n.Info = info
-	n.UpdatedAt = time.Now().Format("15:04 02/01/2006")
+	n.UpdatedAt = time.Now().Format("02 Jan 15:04")
 }
 
 func NewNotebook(maxNotes int) Notebook {
