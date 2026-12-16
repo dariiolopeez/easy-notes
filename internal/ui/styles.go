@@ -3,8 +3,8 @@ package ui
 import "charm.land/lipgloss/v2"
 
 const (
-	menuWidth  = 12
-	panelWidth = 58
+	menuWidth   = 12
+	panelWidth  = 58
 	panelHeight = 12
 )
 
@@ -32,7 +32,6 @@ const (
 )
 
 var (
-
 	activeMenuStyle = lipgloss.NewStyle().
 			Bold(true).
 			Foreground(lipgloss.Color(textMain)).
@@ -41,45 +40,48 @@ var (
 			Width(menuWidth - 2)
 
 	inactiveMenuStyle = lipgloss.NewStyle().
-			Foreground(lipgloss.Color(textMain)).
-			Background(lipgloss.Color(greenDeep)).
-			Padding(1, 2).
-			Width(menuWidth - 2)
+				Foreground(lipgloss.Color(textMain)).
+				Background(lipgloss.Color(greenDeep)).
+				Padding(1, 2).
+				Width(menuWidth - 2)
 
 	errStyle = lipgloss.NewStyle().
 			Bold(true).
 			Foreground(lipgloss.Color(colorErr))
 
 	activeButtonStyle = lipgloss.NewStyle().
-		Bold(true).
-		Background(lipgloss.Color(greenBase)).
-		Foreground(lipgloss.Color(textMain)).
-		Padding(0, 2)
+				Bold(true).
+				Background(lipgloss.Color(greenBase)).
+				Foreground(lipgloss.Color(textMain)).
+				Padding(0, 2)
 
 	inactiveButtonStyle = lipgloss.NewStyle().
-		Background(lipgloss.Color(greenDeep)).
-		Foreground(lipgloss.Color(textMain)).
-		Padding(0, 2)
+				Background(lipgloss.Color(greenDeep)).
+				Foreground(lipgloss.Color(textMain)).
+				Padding(0, 2)
 
 	easyLogoStyle = lipgloss.NewStyle().
-		Bold(true).
-		Foreground(lipgloss.Color(purpleLight))
+			Bold(true).
+			Foreground(lipgloss.Color(purpleLight))
 
 	notesLogoStyle = lipgloss.NewStyle().
-		Bold(true).
-		Foreground(lipgloss.Color(greenLight))
+			Bold(true).
+			Foreground(lipgloss.Color(greenLight))
 
 	panelStyle = lipgloss.NewStyle().
-		Width(panelWidth).
-		Padding(1, 2).
-		Height(panelHeight)
+			Width(panelWidth).
+			Padding(1, 2).
+			Height(panelHeight)
 
 	tableHeaderStyle = lipgloss.NewStyle().
-		Bold(true).
-		Foreground(lipgloss.Color(pinkLight)).
-		Border(lipgloss.NormalBorder(), false, false, true, false)
+				Bold(true).
+				Foreground(lipgloss.Color(pinkLight)).
+				Border(lipgloss.NormalBorder(), false, false, true, false)
 
 	mutedStyle = lipgloss.NewStyle().
-		Bold(true).
-		Foreground(lipgloss.Color(textMuted))
+			Bold(true).
+			Foreground(lipgloss.Color(textMuted))
+
+	boldStyle = lipgloss.NewStyle().
+			Bold(true)
 )

@@ -40,6 +40,7 @@ type Model struct {
 	keys       keyMap
 	width      int
 	height     int
+	viewNote   int
 }
 
 func InitialModel(cfg config.Config) (m Model, err error) {
@@ -65,6 +66,7 @@ func InitialModel(cfg config.Config) (m Model, err error) {
 		promptYes:  true,
 		help:       help.New(),
 		keys:       keys,
+		viewNote:   -1,
 	}
 
 	m.updateKeyHelp()
@@ -153,11 +155,14 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	}
 
 	switch msg.String() {
+	case "esc":
+		m.viewNote = -1
 	case "a":
 		if m.menuCursor == menuNotes {
 			cmd = m.openInput("new note: ", "study for 30 minutes", func(m *Model, val string) error {
 				return m.nb.Add(strings.TrimSpace(val))
 			})
+			m.textInput.CharLimit = note.MaxNoteLength
 		}
 	case "e":
 		if m.menuCursor == menuNotes {
@@ -172,6 +177,7 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 				m.openInput("new text: ", "play videogames", func(m *Model, val string) error {
 					return m.nb.Update(index, strings.TrimSpace(val))
 				})
+				m.textInput.CharLimit = note.MaxNoteLength
 				return nil
 			})
 		}
@@ -207,12 +213,15 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 					m.openInput("are you sure? ", "y/n", func(m *Model, val string) error {
 						c := strings.TrimSpace(val)
 						if c == "y" || c == "Y" {
-							return m.nb.Delete(index)
+							m.nb.Delete(index)
+							m.viewNote = -1
 						}
 						return nil
 					})
 				} else {
-					return m.nb.Delete(index)
+					m.nb.Delete(index)
+					m.viewNote = -1
+					return nil
 				}
 				return nil
 			})
@@ -234,6 +243,7 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 					c := strings.TrimSpace(val)
 					if c == "y" || c == "Y" {
 						m.nb.Clear(m.cfg.MaxNotes)
+						m.viewNote = -1
 					}
 					return nil
 				})
@@ -255,13 +265,29 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 				return nil
 			})
 		}
+	case "v":
+		if m.menuCursor == menuNotes {
+			cmd = m.openInput("view note: ", "1", func(m *Model, val string) error {
+				index, err := strconv.Atoi(strings.TrimSpace(val))
+				if err != nil {
+					return err
+				}
+				if !m.nb.Exists(index) {
+					return note.ErrInvalidNoteID
+				}
+				m.viewNote = index
+				return nil
+			})
+		}
 	case "down":
+		m.viewNote = -1
 		if (m.menuCursor + 1) < menuCount {
 			m.menuCursor++
 			m.updateKeyHelp()
 			m.statusErr = nil
 		}
 	case "up":
+		m.viewNote = -1
 		if m.menuCursor > 0 {
 			m.menuCursor--
 			m.updateKeyHelp()
@@ -289,6 +315,7 @@ func (m *Model) openInput(prompt string, placeholder string, fn func(m *Model, v
 	m.statusErr = nil
 	m.textInput.Prompt = prompt
 	m.textInput.Placeholder = placeholder
+	m.textInput.CharLimit = note.MaxNoteLength
 	m.textInput.SetValue("")
 	m.onSubmit = fn
 	return m.textInput.Focus()

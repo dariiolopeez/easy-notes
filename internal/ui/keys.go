@@ -3,24 +3,25 @@ package ui
 import "charm.land/bubbles/v2/key"
 
 type keyMap struct {
-	Up    key.Binding
-	Down  key.Binding
-	Left key.Binding
-	Right key.Binding
-	Delete  key.Binding
-	Edit key.Binding
-	Add  key.Binding
-	Clear key.Binding
-	Enter key.Binding
-	Quit  key.Binding
+	Up     key.Binding
+	Down   key.Binding
+	Left   key.Binding
+	Right  key.Binding
+	Delete key.Binding
+	Edit   key.Binding
+	Add    key.Binding
+	View   key.Binding
+	Clear  key.Binding
+	Enter  key.Binding
+	Quit   key.Binding
 }
 
 func (k keyMap) ShortHelp() []key.Binding {
-    return []key.Binding{k.Up, k.Down, k.Left, k.Right, k.Add, k.Edit, k.Delete, k.Clear, k.Enter, k.Quit}
+	return []key.Binding{k.Up, k.Down, k.Left, k.Right, k.Add, k.View, k.Edit, k.Delete, k.Clear, k.Enter, k.Quit}
 }
 
 func (k keyMap) FullHelp() [][]key.Binding {
-    return nil
+	return nil
 }
 
 var keys = keyMap{
@@ -47,6 +48,10 @@ var keys = keyMap{
 	Quit: key.NewBinding(
 		key.WithKeys("ctrl+c"),
 		key.WithHelp("ctrl+c", "quit"),
+	),
+	View: key.NewBinding(
+		key.WithKeys("v"),
+		key.WithHelp("v", "view"),
 	),
 	Delete: key.NewBinding(
 		key.WithKeys("d"),
@@ -77,6 +82,7 @@ func (m *Model) updateKeyHelp() {
 		m.keys.Clear.SetEnabled(true)
 		m.keys.Clear.SetHelp("c", "clear")
 		m.keys.Enter.SetEnabled(false)
+		m.keys.View.SetEnabled(true)
 		m.keys.Left.SetEnabled(false)
 		m.keys.Right.SetEnabled(false)
 
@@ -89,6 +95,7 @@ func (m *Model) updateKeyHelp() {
 		m.keys.Clear.SetEnabled(true)
 		m.keys.Clear.SetHelp("c", "reset")
 		m.keys.Enter.SetEnabled(false)
+		m.keys.View.SetEnabled(false)
 		m.keys.Left.SetEnabled(false)
 		m.keys.Right.SetEnabled(false)
 
@@ -99,6 +106,7 @@ func (m *Model) updateKeyHelp() {
 		m.keys.Clear.SetEnabled(false)
 		m.keys.Enter.SetEnabled(true)
 		m.keys.Left.SetEnabled(true)
+		m.keys.View.SetEnabled(false)
 		m.keys.Right.SetEnabled(true)
 	}
 }

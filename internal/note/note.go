@@ -4,7 +4,10 @@ import (
 	"errors"
 	"slices"
 	"time"
+	"unicode/utf8"
 )
+
+const MaxNoteLength = 200
 
 var (
 	ErrNotebookFull  = errors.New("notebook is full")
@@ -44,6 +47,9 @@ func (nb *Notebook) Add(info string) error {
 	if info == "" {
 		return ErrEmptyNote
 	}
+	if utf8.RuneCountInString(info) > MaxNoteLength {
+		return ErrInvalidLength
+	}
 	if len(nb.Notes) < cap(nb.Notes) {
 		nb.Notes = append(nb.Notes, newNote(info))
 		return nil
@@ -51,14 +57,16 @@ func (nb *Notebook) Add(info string) error {
 	return ErrNotebookFull
 }
 
-func (nb *Notebook) Delete(id int) error {
+func (nb *Notebook) Delete(id int) {
 	nb.Notes = slices.Delete(nb.Notes, id-1, id)
-	return nil
 }
 
 func (nb *Notebook) Update(id int, info string) error {
 	if info == "" {
 		return ErrEmptyNote
+	}
+	if utf8.RuneCountInString(info) > MaxNoteLength {
+		return ErrInvalidLength
 	}
 	nb.Notes[id-1].update(info)
 	return nil
@@ -76,6 +84,10 @@ func (nb *Notebook) SetMaxNotes(maxNotes int) error {
 		return nil
 	}
 	return ErrInvalidLength
+}
+
+func (nb *Notebook) ViewNote(id int) string {
+	return nb.Notes[id-1].Info
 }
 
 func (nb *Notebook) Exists(id int) bool {
