@@ -52,7 +52,7 @@ func (m Model) viewNormal() string {
 	case menuExit:
 		right = m.viewMenuExit()
 	}
-
+	right = panelStyle.Render(right)
 	columns := lipgloss.JoinHorizontal(lipgloss.Top, m.viewMenu(), right)
 	var footer string
 	if m.onSubmit != nil {
@@ -94,10 +94,10 @@ func (m Model) viewMenuConfig() string {
 
 func (m Model) viewMenuNotes() string {
 	if len(m.nb.Notes) == 0 {
-		return "no notes yet"
+		return lipgloss.Place(panelWidth-12, panelHeight - 4, lipgloss.Center, lipgloss.Center, (mutedStyle.Render("no notes yet\npress 'a' to add one")))
 	}
 	var lines []string
-	lines = append(lines, fmt.Sprintf("%-5s %-30s %s", "id", "note", "updated at"))
+	lines = append(lines, tableHeaderStyle.Render(fmt.Sprintf("%-5s %-30s %s", "id", "note", "updated at")))
 	for i, individualNote := range m.nb.Notes {
 		lines = append(lines, fmt.Sprintf("%-5d %-30s %s", i+1, individualNote.Info, individualNote.UpdatedAt))
 	}
@@ -105,7 +105,7 @@ func (m Model) viewMenuNotes() string {
 }
 
 func (m Model) viewMenuExit() string {
-	return m.viewPromptButtons("save snapshot before exit?")
+	return m.viewPromptButtons("save snapshot before exiting?")
 }
 
 func (m Model) viewPromptButtons(text string) string {
@@ -117,6 +117,33 @@ func (m Model) viewPromptButtons(text string) string {
 	} else {
 		noBtn = activeButtonStyle.Render("no")
 	}
-	columns := lipgloss.JoinHorizontal(lipgloss.Top, yesBtn, "  ", noBtn)
-	return lipgloss.JoinVertical(lipgloss.Top, text, columns)
+	columns := lipgloss.JoinHorizontal(lipgloss.Center, yesBtn, "  ", noBtn)
+	return lipgloss.Place(panelWidth-4, panelHeight - 2,lipgloss.Center, lipgloss.Center, lipgloss.JoinVertical(lipgloss.Top, text, columns))
+}
+
+func viewLogo() string{
+	easyArt := "  ___  __ _ ___ _   _ \n" +
+			" / _ \\/ _` / __| | | |\n" +
+			"|  __/ (_| \\__ \\ |_| |\n" +
+			" \\___|\\__,_|___/\\__, |\n" +
+			"                |___/ "
+
+		dashArt := "     \n" +
+			"_____\n" +
+			"_____\n" +
+			"     \n" +
+			"     "
+
+		notesArt := " _ __   ___ | |_ ___ ___ \n" +
+			"| '_ \\ / _ \\| __/ _ / __|\n" +
+			"| | | | (_) | ||  __\\__ \\\n" +
+			"|_| |_|\\___/ \\__\\___|___/\n" +
+			"                         "
+
+		return lipgloss.JoinHorizontal(
+			lipgloss.Top,
+			easyLogoStyle.Render(easyArt),
+			mutedStyle.Render(dashArt),
+			notesLogoStyle.Render(notesArt),
+		)
 }
