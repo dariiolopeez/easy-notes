@@ -8,6 +8,11 @@ import (
 	"charm.land/lipgloss/v2"
 )
 
+const (
+	minWidth  = 70
+	minHeight = 20
+)
+
 func (m Model) View() tea.View {
 	var content string
 
@@ -17,8 +22,15 @@ func (m Model) View() tea.View {
 	case stateNormal:
 		content = m.viewNormal()
 	}
-	if m.width > 0 && m.height > 0 {
+	content = lipgloss.JoinVertical(lipgloss.Center, viewLogo(), content)
+	if m.width >= minWidth && m.height >= minHeight {
 		content = lipgloss.Place(m.width, m.height, lipgloss.Center, lipgloss.Center, content)
+	} else {
+		msg := fmt.Sprintf(
+					"Terminal too small (%dx%d). Please resize to at least %dx%d.",
+					m.width, m.height, minWidth, minHeight,
+				)
+				return tea.NewView(msg)
 	}
 
 	v := tea.NewView(content)
