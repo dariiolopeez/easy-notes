@@ -3,8 +3,9 @@ package ui
 import "charm.land/lipgloss/v2"
 
 const (
-	menuWidth  = 22
+	menuWidth  = 12
 	panelWidth = 58
+	panelHeight = 12
 )
 
 const (
@@ -36,12 +37,13 @@ var (
 			Bold(true).
 			Foreground(lipgloss.Color(textMain)).
 			Background(lipgloss.Color(purpleDeep)).
-			Padding(0, 1).
+			Padding(1, 2).
 			Width(menuWidth - 2)
 
 	inactiveMenuStyle = lipgloss.NewStyle().
 			Foreground(lipgloss.Color(textMain)).
-			Padding(0, 1).
+			Background(lipgloss.Color(greenDeep)).
+			Padding(1, 2).
 			Width(menuWidth - 2)
 
 	errStyle = lipgloss.NewStyle().
@@ -53,9 +55,31 @@ var (
 		Background(lipgloss.Color(greenBase)).
 		Foreground(lipgloss.Color(textMain)).
 		Padding(0, 2)
-	
+
 	inactiveButtonStyle = lipgloss.NewStyle().
 		Background(lipgloss.Color(greenDeep)).
 		Foreground(lipgloss.Color(textMain)).
 		Padding(0, 2)
+
+	easyLogoStyle = lipgloss.NewStyle().
+		Bold(true).
+		Foreground(lipgloss.Color(purpleLight))
+
+	notesLogoStyle = lipgloss.NewStyle().
+		Bold(true).
+		Foreground(lipgloss.Color(greenLight))
+
+	panelStyle = lipgloss.NewStyle().
+		Width(panelWidth).
+		Padding(1, 2).
+		Height(panelHeight)
+
+	tableHeaderStyle = lipgloss.NewStyle().
+		Bold(true).
+		Foreground(lipgloss.Color(pinkLight)).
+		Border(lipgloss.NormalBorder(), false, false, true, false)
+
+	mutedStyle = lipgloss.NewStyle().
+		Bold(true).
+		Foreground(lipgloss.Color(textMuted))
 )
