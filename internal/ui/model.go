@@ -38,6 +38,8 @@ type Model struct {
 	promptYes  bool
 	help       help.Model
 	keys       keyMap
+	width      int
+	height     int
 }
 
 func InitialModel(cfg config.Config) (m Model, err error) {
@@ -86,6 +88,10 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		case stateNormal:
 			return m.updateNormal(msg)
 		}
+	case tea.WindowSizeMsg:
+		m.width = msg.Width
+		m.height = msg.Height
+		return m, nil
 	default:
 		if m.onSubmit != nil {
 			var cmd tea.Cmd

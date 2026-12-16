@@ -17,7 +17,13 @@ func (m Model) View() tea.View {
 	case stateNormal:
 		content = m.viewNormal()
 	}
-	return tea.NewView(content)
+	if m.width > 0 && m.height > 0 {
+		content = lipgloss.Place(m.width, m.height, lipgloss.Center, lipgloss.Center, content)
+	}
+
+	v := tea.NewView(content)
+	v.AltScreen = true
+	return v
 }
 
 func (m Model) viewStartup() string {
