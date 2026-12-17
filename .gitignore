@@ -1,0 +1,12 @@
+/easy-notes
+/easy-notes-*
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.gob
+.env
+.DS_Store
+.idea/
+.vscode/
