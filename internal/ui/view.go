@@ -63,11 +63,7 @@ func (m Model) viewNormal() string {
 	if m.statusErr != nil {
 		footer = lipgloss.JoinVertical(lipgloss.Left, footer, errStyle.Render(m.statusErr.Error()))
 	}
-	return lipgloss.NewStyle().Width(menuWidth + panelWidth).Render(lipgloss.JoinVertical(lipgloss.Left, columns, "", footer))
-}
-
-func (m Model) viewExit() string {
-	return m.viewMenu()
+	return lipgloss.JoinVertical(lipgloss.Left, columns, "", lipgloss.NewStyle().Width(menuWidth+panelWidth).Height(2).Render(footer))
 }
 
 func (m Model) viewMenu() string {

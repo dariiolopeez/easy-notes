@@ -162,7 +162,6 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 			cmd = m.openInput("new note: ", "study for 30 minutes", func(m *Model, val string) error {
 				return m.nb.Add(strings.TrimSpace(val))
 			})
-			m.textInput.CharLimit = note.MaxNoteLength
 		}
 	case "e":
 		if m.menuCursor == menuNotes {
@@ -177,7 +176,6 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 				m.openInput("new text: ", "play videogames", func(m *Model, val string) error {
 					return m.nb.Update(index, strings.TrimSpace(val))
 				})
-				m.textInput.CharLimit = note.MaxNoteLength
 				return nil
 			})
 		}
@@ -221,7 +219,6 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 				} else {
 					m.nb.Delete(index)
 					m.viewNote = -1
-					return nil
 				}
 				return nil
 			})
@@ -249,6 +246,7 @@ func (m Model) updateNormal(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 				})
 			} else {
 				m.nb.Clear(m.cfg.MaxNotes)
+				m.viewNote = -1
 			}
 		}
 		if m.menuCursor == menuConfig {

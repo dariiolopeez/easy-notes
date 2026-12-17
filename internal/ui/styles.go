@@ -16,16 +16,12 @@ const (
 
 	// Purple
 	purpleLight = "#E09EFF"
-	purpleBase  = "#C95CFF"
 	purpleDeep  = "#8A2BE2"
 
-	// Pik
-	pinkLight = "#FF94C8"
-	pinkBase  = "#FF4DA6"
-	pinkDeep  = "#B81D6B"
+	// Pink
+	pink = "#FF94C8"
 
 	// Others
-	darkInk   = "#12121A"
 	textMain  = "#F1F5F9"
 	textMuted = "#7E8299"
 	colorErr  = "#FF4D6D"
@@ -75,7 +71,7 @@ var (
 
 	tableHeaderStyle = lipgloss.NewStyle().
 				Bold(true).
-				Foreground(lipgloss.Color(pinkLight)).
+				Foreground(lipgloss.Color(pink)).
 				Border(lipgloss.NormalBorder(), false, false, true, false)
 
 	mutedStyle = lipgloss.NewStyle().

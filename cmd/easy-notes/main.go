@@ -11,13 +11,13 @@ import (
 
 func main() {
 	cfg, err := config.Load()
-	if err != nil{
+	if err != nil {
 		return
 	}
 	m, err := ui.InitialModel(cfg)
-	if err != nil{
+	if err != nil {
 		return
-	} 
+	}
 	p := tea.NewProgram(m)
 	if _, err := p.Run(); err != nil {
 		fmt.Fprintf(os.Stderr, "Error running app: %v\n", err)
